@@ -172,19 +172,11 @@ The current model configuration is:
 The model uses sinusoidal positional encoding to provide positional information to the Transformer:
 
 $$
-PE_{(pos,2i)}
-=
-\sin\left(
-\frac{pos}{10000^{2i/d_{\text{model}}}}
-\right)
+PE_{(pos,2i)} = \sin\left(\frac{pos}{10000^{2i/d_{\text{model}}}}\right)
 $$
 
 $$
-PE_{(pos,2i+1)}
-=
-\cos\left(
-\frac{pos}{10000^{2i/d_{\text{model}}}}
-\right)
+PE_{(pos,2i+1)} = \cos\left(\frac{pos}{10000^{2i/d_{\text{model}}}}\right)
 $$
 
 ### **Causal Attention Mask**
@@ -194,12 +186,7 @@ A causal attention mask is explicitly constructed to prevent the model from acce
 For a sequence of length $T$, the mask is defined as:
 
 $$
-M_{ij}
-=
-\begin{cases}
-0 & \text{if } j \leq i \\
--\infty & \text{if } j > i
-\end{cases}
+M_{ij} = \begin{cases} 0 & \text{if } j \le i \\ -\infty & \text{if } j > i \end{cases}
 $$
 
 This ensures that the model operates in an autoregressive setting.
@@ -207,18 +194,12 @@ This ensures that the model operates in an autoregressive setting.
 The underlying attention mechanism follows the standard Transformer formulation:
 
 $$
-\mathrm{Attention}(Q,K,V)
-=
-\mathrm{softmax}
-\left(
-\frac{QK^T}{\sqrt{d_k}} + M
-\right)V
+\mathrm{Attention}(Q,K,V) = \mathrm{softmax}\left(\frac{QK^T}{\sqrt{d_k}} + M\right)V
 $$
 
 The attention computation itself is provided by PyTorch's Transformer implementation, while the causal mask and surrounding model architecture are explicitly configured in the project.
 
 ---
-
 ## **5. Next-Token Prediction**
 
 The training objective is autoregressive next-token prediction.
