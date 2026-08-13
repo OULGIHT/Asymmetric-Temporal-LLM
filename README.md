@@ -221,9 +221,7 @@ The model learns to predict the next symbolic event from the preceding context.
 The training objective uses cross-entropy loss:
 
 $$
-\mathcal{L}
-=
-\mathrm{CrossEntropy}(\hat{y},y)
+\mathcal{L} = \mathrm{CrossEntropy}(\hat{y},y)
 $$
 
 The training configuration includes:
